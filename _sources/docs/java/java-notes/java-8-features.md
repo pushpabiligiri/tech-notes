@@ -683,6 +683,24 @@ Important points:
 CompletableFuture is a class introduced in Java 8 that is used to perform asynchronous and non-blocking operations.  
 It allows us to execute tasks in the background without blocking the main thread and process the result when the task is completed.  
 
+### runAsync() Vs supplyAsync()  
+**runAsync():**  
+ * If we want to run some background task asynchronously and **do not want to return** anything from that task.
+ * It takes a Runnable object and returns CompletableFuture<void>.
+  ```bash 
+  CompletableFuture.runAsync(Runnable)
+  CompletableFuture.runAsync(Runnable,Executor)
+  ```
+
+**supplyAsync()**  
+ * If we want to run some background task asynchronously and **want to return** anything from that task.
+ * It takes a Supplier<T> and returns CompletableFuture<T>. Where T is the type of the value obtained by calling the given supplier.
+ ```bash 
+ CompletableFuture.supplyAsync(Supplier<T>) 
+ CompletableFuture.runAsync(Supplier<T>,Executor)
+```
+
+
 **Example:** Running two tasks concurrently  
 Suppose you need to fetch employee details and department details independently.
 
