@@ -10,6 +10,3 @@ docs/spring/index
 docs/microservices/index
 docs/interviewQuestions/index
 ```
-
-## Other Links
-## Other Changes
